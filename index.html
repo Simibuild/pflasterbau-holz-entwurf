@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pflasterarbeiten und Außenanlagen in Trier, Saarburg und Luxemburg | Pflasterbau Holz</title>
+<meta name="description" content="Pflasterbau Holz in Trassem bei Trier: Pflasterarbeiten, Terrassen, Einfahrten, Natursteinarbeiten, Erd- und Baggerarbeiten sowie Außenanlagen in Trier, Saarburg, Konz und Luxemburg. Jetzt Angebot anfragen.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = { theme: { extend: {
+  colors: { lime: '#35D32F', ink: '#14171A', slate: '#22282C', stone: '#F3F2EE', sand: '#E8E4DA' },
+  fontFamily: { sans: ['Roboto', 'system-ui', 'sans-serif'] }
+}}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"HomeAndConstructionBusiness","name":"Pflasterbau Holz","description":"Pflasterarbeiten, Terrassen, Einfahrten, Natursteinarbeiten, Erd- und Baggerarbeiten und Außenanlagen in der Region Trier und Luxemburg.","telephone":"+491705554666","email":"info@pflasterbau-holz.de","founder":"Sebastian Holz","address":{"@type":"PostalAddress","streetAddress":"Kehrbachstraße 1","postalCode":"54441","addressLocality":"Trassem","addressCountry":"DE"},"areaServed":["Trier","Saarburg","Konz","Luxemburg"]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Welcher Belag passt zu meiner Fläche?","acceptedAnswer":{"@type":"Answer","text":"Wir beraten Sie bei der großen Auswahl an Betonpflastersteinen und Natursteinpflaster und erklären Ihnen die Vor- und Nachteile bei einer Vielzahl an Terrassenplatten."}},
+{"@type":"Question","name":"Helfen Sie auch beim Erdaushub und der Entsorgung?","acceptedAnswer":{"@type":"Answer","text":"Ja. Wir helfen Ihnen beim Erdaushub und bei der Entsorgung und bereiten Ihr Grundstück mit Drainagen und Entwässerungsrinnen vor."}},
+{"@type":"Question","name":"In welchem Gebiet sind Sie tätig?","acceptedAnswer":{"@type":"Answer","text":"Wir sind Ihr Handwerksbetrieb für Außenanlagen in der Region Trier und Luxemburg."}},
+{"@type":"Question","name":"Wie läuft ein Projekt ab?","acceptedAnswer":{"@type":"Answer","text":"Vor jedem Projekt steht die Kundenberatung und Bauprojekt-Besprechung. Auf Wunsch vereinbaren wir einen Termin zur Besichtigung Ihres Bauvorhabens."}},
+{"@type":"Question","name":"Was gehört zu den Erd- und Baggerarbeiten?","acceptedAnswer":{"@type":"Answer","text":"Erdarbeiten, Verfüllarbeiten und Ausschachtungen."}}
+]}
+</script>
+<style>
+  html { scroll-behavior: smooth; }
+  html, body { overflow-x: clip; }
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+  .reveal.from-right { transform: translateX(90px); }
+  .reveal.from-left { transform: translateX(-90px); }
+  .reveal.from-right.in, .reveal.from-left.in { transform: none; }
+
+  [data-ink] .w { color: #b7b9b6; transition: color .45s ease; }
+  [data-ink="h"] .w.on { color: #14171A; }
+  [data-ink="p"] .w.on { color: #454b4f; }
+
+  /* Hero: Außenanlage wird beim Scrollen gebaut */
+  .seq-wrap { height: 460vh; position: relative; }
+  .seq-stick { position: sticky; top: 0; height: 100vh; min-height: 560px; overflow: hidden; background: #14171A; }
+  .seq-stick canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .seq-shade { position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(90deg, rgba(12,14,15,.86) 0%, rgba(12,14,15,.66) 30%, rgba(12,14,15,.18) 56%, rgba(12,14,15,0) 74%); }
+  .seq-copy { position: absolute; inset: 0; display: flex; align-items: center; padding: 5rem 0 2rem; }
+  .step { display: flex; align-items: center; gap: .8rem; color: rgba(255,255,255,.42); font-weight: 500; transition: color .4s; }
+  .step i { flex: none; width: 1.7rem; height: 1.7rem; border-radius: 4px; display: grid; place-items: center; font-style: normal; font-size: .8rem; font-weight: 700;
+    border: 1.5px solid rgba(255,255,255,.3); transition: background .4s, border-color .4s, color .4s; }
+  .step.on { color: #fff; }
+  .step.on i { background: #35D32F; border-color: #35D32F; color: #14171A; }
+  .step.done i { border-color: #35D32F; color: #35D32F; }
+  .seq-bar { height: 3px; background: rgba(255,255,255,.18); border-radius: 2px; overflow: hidden; }
+  .seq-bar span { display: block; height: 100%; width: 0; background: #35D32F; }
+  @media (max-width: 767px) {
+    .seq-shade { background: linear-gradient(180deg, rgba(12,14,15,.9) 0%, rgba(12,14,15,.72) 45%, rgba(12,14,15,.15) 80%, rgba(12,14,15,0) 100%); }
+    .seq-copy { align-items: flex-start; padding-top: 5.2rem; }
+    .seq-wrap { height: 400vh; }
+  }
+
+  .reviews { perspective: 1200px; }
+  .review { transition: transform .5s cubic-bezier(.2,.8,.2,1), box-shadow .5s, opacity .5s, filter .5s; will-change: transform; position: relative; }
+  .reviews > div:nth-child(1) { --rot: -2.5deg; }
+  .reviews > div:nth-child(2) { --rot: 2deg; }
+  .reviews > div:nth-child(3) { --rot: -2deg; }
+  .review:active { transform: translateY(-6px) scale(1.03) rotate(var(--rot, -1deg)); }
+  @media (hover: hover) {
+    .reviews:hover .review { opacity: .55; transform: scale(.96); filter: saturate(.75); }
+    .reviews .review:hover { opacity: 1; filter: none; z-index: 2;
+      transform: translateY(-12px) scale(1.07) rotate(var(--rot, -2deg)) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+      box-shadow: 0 30px 50px -18px rgba(20,23,26,.5); }
+  }
+
+  /* FAQ: Pflasterplatten im Splittbett, die sich beim Öffnen anheben */
+  .bed { border-radius: 14px; padding: 8px;
+    background: repeating-linear-gradient(135deg, #b9b2a4 0 6px, #aaa393 6px 12px); box-shadow: inset 0 -4px 0 rgba(0,0,0,.1); }
+  .slab-btn { display: flex; align-items: center; justify-content: space-between; gap: 1rem; width: 100%; text-align: left;
+    color: #14171A; font-weight: 600; padding: 1.1rem 1.5rem; border-radius: 6px; cursor: pointer;
+    background: linear-gradient(180deg, #f4f2ec 0%, #dedad0 100%);
+    box-shadow: 0 5px 0 #8e8878, 0 10px 14px -6px rgba(0,0,0,.35);
+    transition: transform .4s cubic-bezier(.2,.8,.2,1), box-shadow .4s; }
+  .slab-btn:hover { transform: translateY(-3px); box-shadow: 0 8px 0 #8e8878, 0 16px 18px -8px rgba(0,0,0,.4); }
+  .slab-btn:focus-visible { outline: 3px solid #35D32F; outline-offset: 3px; }
+  .hole.open .slab-btn { transform: translateY(-5px) rotate(-.6deg); box-shadow: 0 10px 0 #8e8878, 0 20px 22px -8px rgba(0,0,0,.45); }
+  .chev { flex: none; width: 1.5rem; height: 1.5rem; transition: transform .5s cubic-bezier(.3,1.4,.4,1); }
+  .hole.open .chev { transform: rotate(180deg); }
+  .hole-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .6s cubic-bezier(.2,.8,.2,1); }
+  .hole.open .hole-panel { grid-template-rows: 1fr; }
+  .hole-panel > div { overflow: hidden; }
+  .hole-answer { margin: .9rem .3rem .3rem; padding: 1.1rem 1.4rem; border-radius: 6px; background: #fbfaf6; border-left: 4px solid #35D32F; color: rgba(20,23,26,.82);
+    opacity: 0; transform: translateY(30px) scale(.96); transform-origin: 50% 100%; transition: opacity .5s .12s, transform .6s .12s cubic-bezier(.2,.8,.2,1); }
+  .hole.open .hole-answer { opacity: 1; transform: none; }
+  @media (hover: hover) {
+    .bed { position: relative; }
+    .bed.open { z-index: 6; border-radius: 14px 14px 0 0; box-shadow: none; }
+    .bed .hole-panel { position: absolute; left: 0; right: 0; top: 100%;
+      background: repeating-linear-gradient(135deg, #b9b2a4 0 6px, #aaa393 6px 12px);
+      border-radius: 0 0 14px 14px; box-shadow: 0 26px 40px -16px rgba(0,0,0,.4); }
+    .bed .hole-answer { margin: .1rem 8px 10px; }
+  }
+
+  /* Leistungsblöcke */
+  .svc { border-radius: 24px; padding: 2.2rem 1.4rem; }
+  @media (min-width: 768px) { .svc { padding: 3rem 3.2rem; } }
+  .svc-a { background: #E9ECE6; }
+  .svc-b { background: #ECE8DE; }
+  .photo { position: relative; background: #fff; padding: 12px 12px 46px; max-width: 480px; margin: 0 auto;
+    box-shadow: 0 18px 36px -14px rgba(20,23,26,.45); transform: rotate(var(--tilt, 0deg));
+    transition: transform .6s cubic-bezier(.2,.8,.2,1), box-shadow .6s; }
+  .photo:hover { transform: rotate(0deg) scale(1.035); box-shadow: 0 28px 48px -14px rgba(20,23,26,.5); }
+  .photo img { display: block; width: 100%; height: auto; }
+  .photo figcaption { position: absolute; left: 0; right: 0; bottom: 13px; text-align: center; font-weight: 600; font-size: .92rem; color: #14171A; }
+  .photo::before { content: ""; position: absolute; top: -13px; left: 50%; width: 96px; height: 26px; transform: translateX(-50%) rotate(-3deg);
+    background: rgba(53,211,47,.42); box-shadow: 0 1px 2px rgba(0,0,0,.12); }
+  .sticker { position: absolute; right: -10px; top: 34px; z-index: 3; transform: rotate(6deg); background: #14171A; color: #fff; font-weight: 700; font-size: .85rem;
+    padding: .45rem .9rem; border-radius: 4px; box-shadow: 0 8px 18px -6px rgba(0,0,0,.45); }
+  .sticker-lime { background: #35D32F; color: #14171A; right: auto; left: -8px; top: -16px; transform: rotate(-5deg); }
+  .photo-stack { position: relative; max-width: 480px; margin: 0 auto; padding-bottom: 5rem; }
+  .photo-stack .photo { max-width: none; }
+  .photo-stack .photo-small { position: absolute; width: 46%; right: -14px; bottom: 0; z-index: 2; padding: 8px 8px 34px; }
+  .photo-stack .photo-small figcaption { font-size: .78rem; bottom: 8px; }
+  .photo-stack .photo-small::before { width: 60px; height: 18px; top: -9px; }
+  @media (max-width: 767px) { .photo-stack .photo-small { right: -4px; } .sticker { right: -2px; } .sticker-lime { left: -2px; } }
+
+  .bul { flex: none; width: 1.6rem; height: 1.6rem; transform: scale(0) rotate(-25deg); transform-origin: 50% 50%;
+    transition: transform .7s cubic-bezier(.3,1.6,.4,1); transition-delay: calc(var(--i, 0) * .15s + .45s); }
+  .reveal.in .bul { transform: none; }
+
+  .tile { height: 100%; background: #fff; border: 2px solid transparent; border-radius: 12px; padding: 1.8rem 1.5rem 1.9rem; outline: none;
+    box-shadow: 0 6px 18px -10px rgba(20,23,26,.35); transition: transform .45s cubic-bezier(.2,.9,.3,1.3), box-shadow .4s, background .4s, border-color .4s; }
+  .tile-ico { width: 3.6rem; height: 3.6rem; margin-bottom: 1rem; display: block; transition: transform .5s cubic-bezier(.3,1.6,.4,1); }
+  .tile:hover, .tile:focus-visible, .tile:active { transform: translateY(-9px) rotate(var(--tilt, 1.5deg)) scale(1.04); background: #F1FAEF; border-color: #35D32F; box-shadow: 0 24px 34px -16px rgba(20,23,26,.5); }
+  .tile:hover .tile-ico, .tile:focus-visible .tile-ico { transform: scale(1.15) rotate(-4deg); }
+
+  .badge-ex { display: inline-block; background: #14171A; color: #fff; font-size: .72rem; font-weight: 700; padding: .15rem .55rem; border-radius: 4px; margin-left: .5rem; vertical-align: middle; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal, .reveal.from-right, .reveal.from-left { opacity: 1; transform: none; transition: none; }
+    html { scroll-behavior: auto; }
+    .seq-wrap { height: 100vh; }
+    .review, .slab-btn, .hole-panel, .hole-answer, [data-ink] .w, .photo, .bul, .tile, .tile-ico { transition: none; }
+    .bul { transform: none; }
+    [data-ink] .w { color: inherit; }
+  }
+</style>
+</head>
+<body class="font-sans text-ink bg-stone antialiased">
+
+<header class="fixed top-0 inset-x-0 z-50 bg-ink/95 backdrop-blur border-b border-white/10">
+  <div class="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between">
+    <a href="#top" class="flex items-center"><img src="img/logo-weiss.png" alt="Pflasterbau Holz Trier Logo" class="h-9 w-auto" width="408" height="114"></a>
+    <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-white">
+      <a href="#leistungen" class="hover:text-lime">Leistungen</a>
+      <a href="#ueberuns" class="hover:text-lime">Über uns</a>
+      <a href="#bewertungen" class="hover:text-lime">Bewertungen</a>
+      <a href="#faq" class="hover:text-lime">FAQ</a>
+      <a href="#kontakt" class="hover:text-lime">Kontakt</a>
+    </nav>
+    <a href="tel:+491705554666" class="inline-flex items-center gap-2 bg-lime text-ink text-sm font-bold px-4 py-2.5 rounded-[4px] hover:bg-white transition-colors">Jetzt anrufen</a>
+  </div>
+</header>
+
+<!-- Hero: links Text, im Hintergrund entsteht die Außenanlage -->
+<section id="top" aria-label="Scroll-Animation: Eine Außenanlage mit Terrasse und Pool wird Schritt für Schritt gebaut">
+  <div class="seq-wrap" id="seqWrap">
+    <div class="seq-stick">
+      <canvas id="seqCanvas" role="img" aria-label="Luftbild: Auf einer Wiese wird eine Grube ausgehoben, ein Pool eingesetzt und mit Natursteinplatten umrandet"></canvas>
+      <noscript><img src="sequenz/d/243.jpg" alt="Fertige Außenanlage mit Terrasse aus Natursteinplatten und Pool" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></noscript>
+      <div class="seq-shade"></div>
+      <div class="seq-copy">
+        <div class="max-w-6xl mx-auto px-5 w-full">
+          <div class="max-w-[31rem]">
+            <h1 class="text-white font-black leading-[1.08] text-[clamp(1.8rem,3.6vw,3.05rem)]">Terrasse oder Einfahrt neu? Pflasterarbeiten und Außenanlagen in Trier, Saarburg und Luxemburg</h1>
+            <p class="mt-5 text-white/85 text-lg max-w-md">Von Pflaster- und Erdarbeiten über Terrassen, Wege und Stützwände bis zum Poolbau. Alles aus einer Hand.</p>
+            <div class="mt-7 flex flex-wrap gap-3">
+              <a href="#kontakt" class="bg-lime text-ink font-bold px-6 py-3.5 rounded-[4px] hover:bg-white transition-colors">Angebot anfragen</a>
+              <a href="tel:+491705554666" class="border-2 border-white text-white font-bold px-6 py-3 rounded-[4px] hover:bg-white hover:text-ink transition-colors">0170 / 555 4 666</a>
+            </div>
+            <ol class="mt-9 space-y-2.5 hidden sm:block" id="steps" aria-hidden="true">
+              <li class="step"><i>1</i>Aushub und Erdarbeiten</li>
+              <li class="step"><i>2</i>Unterbau und Pool-Schale</li>
+              <li class="step"><i>3</i>Natursteinplatten und Wasser</li>
+              <li class="step"><i>4</i>Fertig zum Genießen</li>
+            </ol>
+            <div class="seq-bar mt-6 max-w-xs hidden sm:block" aria-hidden="true"><span id="seqBar"></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="py-16 md:py-24 bg-white">
+  <div class="max-w-3xl mx-auto px-5 text-center">
+    <h2 data-ink="h" class="reveal text-3xl md:text-4xl font-bold leading-tight">Hochwertige Außenanlagen, die langfristig begeistern</h2>
+    <p class="reveal mt-5 text-lg text-ink/80">Wir gestalten Außenanlagen nach Ihren individuellen Wünschen. Mit moderner Gestaltung, hochwertigen Materialien und fachgerechter Ausführung.</p>
+    <div class="reveal mt-8 flex flex-wrap justify-center gap-4">
+      <a href="#kontakt" class="bg-lime text-ink font-bold px-6 py-3.5 rounded-[4px] hover:bg-ink hover:text-white transition-colors">Angebot erhalten</a>
+      <a href="#leistungen" class="border-2 border-ink text-ink font-bold px-6 py-3 rounded-[4px] hover:bg-ink hover:text-white transition-colors">Leistungen ansehen</a>
+    </div>
+  </div>
+</section>
+
+<section class="bg-ink text-white">
+  <div class="max-w-6xl mx-auto px-5 py-6 grid grid-cols-1 md:grid-cols-3 gap-4 text-center md:text-left">
+    <p class="font-semibold">Alles aus einer Hand</p>
+    <p class="font-semibold">Pünktlichkeit und hochwertige Materialien</p>
+    <p class="font-semibold">Region Trier und Luxemburg</p>
+  </div>
+</section>
+
+<section id="leistungen" class="py-20 md:py-28">
+  <div class="max-w-6xl mx-auto px-5">
+    <div class="reveal from-right max-w-2xl">
+      <h2 data-ink="h" class="text-3xl md:text-4xl font-bold">Unsere Leistungen</h2>
+      <p data-ink="p" class="mt-4 text-ink/75">Vom Aushub bis zur fertigen Fläche, geplant und gebaut von einem Betrieb.</p>
+    </div>
+
+    <!-- Pflaster -->
+    <div class="svc svc-a mt-14 grid md:grid-cols-2 gap-12 items-center">
+      <div class="reveal from-left order-2 md:order-1">
+        <figure class="photo" style="--tilt:-2.5deg"><img src="img/pflaster-naturstein.jpg" alt="Natursteinpflaster mit Randeinfassung in einer Außenanlage bei Trier" width="1024" height="672" loading="lazy"><figcaption>Natursteinpflaster</figcaption></figure>
+      </div>
+      <div class="reveal from-right order-1 md:order-2">
+        <h3 class="text-2xl md:text-3xl font-bold">Pflasterarbeiten, Einfahrten und Hofflächen</h3>
+        <p class="mt-3 text-ink/80 text-lg">Eine Einfahrt ist die Visitenkarte vor dem Haus. Wir beraten Sie bei der großen Auswahl an Betonpflastersteinen und Natursteinpflaster und planen die Fläche mit Ihnen.</p>
+        <ul class="mt-6 space-y-3 text-ink/85">
+          <li class="flex items-center gap-3" style="--i:0"><svg class="bul" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="9" height="7" rx="1" fill="#35D32F"/><rect x="13" y="4" width="9" height="7" rx="1" fill="#14171A"/><rect x="2" y="13" width="9" height="7" rx="1" fill="#14171A"/><rect x="13" y="13" width="9" height="7" rx="1" fill="#35D32F"/></svg><span>Einfahrten und Hofflächen</span></li>
+          <li class="flex items-center gap-3" style="--i:1"><svg class="bul" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="9" height="7" rx="1" fill="#35D32F"/><rect x="13" y="4" width="9" height="7" rx="1" fill="#14171A"/><rect x="2" y="13" width="9" height="7" rx="1" fill="#14171A"/><rect x="13" y="13" width="9" height="7" rx="1" fill="#35D32F"/></svg><span>Terrassen und Wege</span></li>
+          <li class="flex items-center gap-3" style="--i:2"><svg class="bul" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="9" height="7" rx="1" fill="#35D32F"/><rect x="13" y="4" width="9" height="7" rx="1" fill="#14171A"/><rect x="2" y="13" width="9" height="7" rx="1" fill="#14171A"/><rect x="13" y="13" width="9" height="7" rx="1" fill="#35D32F"/></svg><span>Randeinfassungen</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Terrassen, Keramik, Pool -->
+    <div class="svc svc-b mt-10 grid md:grid-cols-2 gap-12 items-center">
+      <div class="reveal from-left">
+        <h3 class="text-2xl md:text-3xl font-bold">Terrassen, Keramikplatten und Poolumrandungen</h3>
+        <p class="mt-3 text-ink/80 text-lg">Wir erklären Ihnen die Vor- und Nachteile bei einer Vielzahl an Terrassenplatten und beraten Sie bei ökologisch durchdachten Oberflächengestaltungen. Bis hin zum Poolbau.</p>
+        <ul class="mt-6 space-y-3 text-ink/85">
+          <li class="flex items-center gap-3" style="--i:0"><svg class="bul" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="9" height="7" rx="1" fill="#35D32F"/><rect x="13" y="4" width="9" height="7" rx="1" fill="#14171A"/><rect x="2" y="13" width="9" height="7" rx="1" fill="#14171A"/><rect x="13" y="13" width="9" height="7" rx="1" fill="#35D32F"/></svg><span>Keramikplatten und Terrassenbeläge</span></li>
+          <li class="flex items-center gap-3" style="--i:1"><svg class="bul" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="9" height="7" rx="1" fill="#35D32F"/><rect x="13" y="4" width="9" height="7" rx="1" fill="#14171A"/><rect x="2" y="13" width="9" height="7" rx="1" fill="#14171A"/><rect x="13" y="13" width="9" height="7" rx="1" fill="#35D32F"/></svg><span>Poolumrandungen und Außenanlagen</span></li>
+          <li class="flex items-center gap-3" style="--i:2"><svg class="bul" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="9" height="7" rx="1" fill="#35D32F"/><rect x="13" y="4" width="9" height="7" rx="1" fill="#14171A"/><rect x="2" y="13" width="9" height="7" rx="1" fill="#14171A"/><rect x="13" y="13" width="9" height="7" rx="1" fill="#35D32F"/></svg><span>Poolbau</span></li>
+        </ul>
+      </div>
+      <div class="reveal from-right">
+        <div class="photo-stack">
+          <figure class="photo" style="--tilt:2deg"><img src="img/hero-final.jpg" alt="Terrasse aus hellen Natursteinplatten mit Poolumrandung und Rasen" width="1672" height="941" loading="lazy"><figcaption>Terrasse mit Poolumrandung</figcaption></figure>
+          <figure class="photo photo-small" style="--tilt:-5deg"><img src="img/terrassenplatten.jpg" alt="Terrassenplatten im Verband verlegt" width="1024" height="672" loading="lazy"><figcaption>Terrassenplatten</figcaption></figure>
+          <span class="sticker sticker-lime">Alles aus einer Hand</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Naturstein, Mauern -->
+    <div class="svc svc-a mt-10 grid md:grid-cols-2 gap-12 items-center">
+      <div class="reveal from-left order-2 md:order-1">
+        <figure class="photo" style="--tilt:2.2deg"><img src="img/mauer-naturstein.jpg" alt="Trockenmauer aus Naturstein als Stützmauer" width="1024" height="672" loading="lazy"><figcaption>Natursteinmauer</figcaption></figure>
+      </div>
+      <div class="reveal from-right order-1 md:order-2">
+        <h3 class="text-2xl md:text-3xl font-bold">Natursteinarbeiten, Stütz- und Gartenmauern</h3>
+        <p class="mt-3 text-ink/80 text-lg">Mauern halten Hänge, gliedern den Garten und geben ihm Charakter. Wir bauen sie aus Naturstein und, wenn es moderner sein soll, als Gabionen.</p>
+        <ul class="mt-6 space-y-3 text-ink/85">
+          <li class="flex items-center gap-3" style="--i:0"><svg class="bul" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="9" height="7" rx="1" fill="#35D32F"/><rect x="13" y="4" width="9" height="7" rx="1" fill="#14171A"/><rect x="2" y="13" width="9" height="7" rx="1" fill="#14171A"/><rect x="13" y="13" width="9" height="7" rx="1" fill="#35D32F"/></svg><span>Natursteinarbeiten</span></li>
+          <li class="flex items-center gap-3" style="--i:1"><svg class="bul" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="9" height="7" rx="1" fill="#35D32F"/><rect x="13" y="4" width="9" height="7" rx="1" fill="#14171A"/><rect x="2" y="13" width="9" height="7" rx="1" fill="#14171A"/><rect x="13" y="13" width="9" height="7" rx="1" fill="#35D32F"/></svg><span>Stütz- und Gartenmauern</span></li>
+          <li class="flex items-center gap-3" style="--i:2"><svg class="bul" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="9" height="7" rx="1" fill="#35D32F"/><rect x="13" y="4" width="9" height="7" rx="1" fill="#14171A"/><rect x="2" y="13" width="9" height="7" rx="1" fill="#14171A"/><rect x="13" y="13" width="9" height="7" rx="1" fill="#35D32F"/></svg><span>Gabionen</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Erd- und Baggerarbeiten -->
+    <div class="svc svc-b mt-10 grid md:grid-cols-2 gap-12 items-center">
+      <div class="reveal from-left">
+        <h3 class="text-2xl md:text-3xl font-bold">Erd- und Baggerarbeiten</h3>
+        <p class="mt-3 text-ink/80 text-lg">Jede gute Fläche beginnt unter der Oberfläche. Wir helfen beim Erdaushub und der Entsorgung und bereiten Ihr Grundstück mit Drainagen und Entwässerungsrinnen vor.</p>
+        <ul class="mt-6 space-y-3 text-ink/85">
+          <li class="flex items-center gap-3" style="--i:0"><svg class="bul" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20c2-9 6-12 10-12s8 3 10 12z" fill="#8a6a45"/></svg><span>Erdarbeiten</span></li>
+          <li class="flex items-center gap-3" style="--i:1"><svg class="bul" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20c2-9 6-12 10-12s8 3 10 12z" fill="#8a6a45"/></svg><span>Verfüllarbeiten</span></li>
+          <li class="flex items-center gap-3" style="--i:2"><svg class="bul" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20c2-9 6-12 10-12s8 3 10 12z" fill="#8a6a45"/></svg><span>Ausschachtungen</span></li>
+        </ul>
+      </div>
+      <div class="reveal from-right">
+        <figure class="photo" style="--tilt:-2deg; max-width:340px"><img src="img/bagger.jpg" alt="Bagger bei Erdarbeiten und Ausschachtungen" width="300" height="300" loading="lazy"><figcaption>Baggerarbeiten</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pb-20 md:pb-28">
+  <div class="max-w-6xl mx-auto px-5">
+    <h2 data-ink="h" class="reveal text-3xl md:text-4xl font-bold max-w-2xl">Weitere Leistungen</h2>
+    <div class="mt-12 grid sm:grid-cols-3 gap-5 md:gap-6">
+      <div class="reveal"><div class="tile" tabindex="0" style="--tilt:-1.8deg">
+        <svg class="tile-ico" viewBox="0 0 48 48" fill="none" stroke="#14171A" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M6 36h36v5H6z" fill="#cfcabd"/><path d="M6 36V24h36v12" fill="#e8e4da"/><path d="M6 24l5-8h26l5 8" fill="#35D32F"/></svg>
+        <h3 class="font-bold text-xl leading-snug">Randeinfassungen</h3>
+        <p class="mt-2 text-ink/75">Saubere Kanten halten Pflaster und Beete in Form.</p></div></div>
+      <div class="reveal" style="transition-delay:.1s"><div class="tile" tabindex="0" style="--tilt:1.4deg">
+        <svg class="tile-ico" viewBox="0 0 48 48" fill="none" stroke="#14171A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="22" width="40" height="18" rx="3" fill="#35D32F"/><path d="M10 22v-6M18 22v-9M26 22v-7M34 22v-10M40 22v-5" stroke="#1f9a1b"/></svg>
+        <h3 class="font-bold text-xl leading-snug">Rollrasen</h3>
+        <p class="mt-2 text-ink/75">Schnell eine grüne Fläche, direkt nach den Bauarbeiten.</p></div></div>
+      <div class="reveal" style="transition-delay:.2s"><div class="tile" tabindex="0" style="--tilt:-1.2deg">
+        <svg class="tile-ico" viewBox="0 0 48 48" fill="none" stroke="#14171A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18h40v8H4z" fill="#cfcabd"/><path d="M10 26v6M20 26v10M30 26v8M38 26v5" stroke="#2a8ed6"/><path d="M8 40c4-3 8 3 12 0s8 3 12 0 6 2 8 0" stroke="#2a8ed6"/></svg>
+        <h3 class="font-bold text-xl leading-snug">Drainagen und Entwässerungsrinnen</h3>
+        <p class="mt-2 text-ink/75">Wasser kontrolliert ableiten, bevor es Schaden macht.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="py-20 md:py-24 bg-white">
+  <div class="max-w-6xl mx-auto px-5">
+    <h2 data-ink="h" class="reveal text-3xl md:text-4xl font-bold max-w-2xl">Warum Pflasterbau Holz</h2>
+    <div class="mt-12 grid md:grid-cols-3 gap-6">
+      <div class="reveal from-right rounded-[4px] border-l-4 border-lime bg-stone p-7"><h3 class="text-lg font-bold">Alles aus einer Hand</h3><p class="mt-2 text-ink/75">Vom Erdaushub über das Pflaster bis zur Entsorgung. Sie haben einen Ansprechpartner statt vieler Gewerke.</p></div>
+      <div class="reveal from-right rounded-[4px] border-l-4 border-lime bg-stone p-7" style="transition-delay:.12s"><h3 class="text-lg font-bold">Beratung vor jedem Projekt</h3><p class="mt-2 text-ink/75">Kundenberatung und Bauprojekt-Besprechung stehen am Anfang, damit die Umsetzung reibungslos läuft.</p></div>
+      <div class="reveal from-right rounded-[4px] border-l-4 border-lime bg-stone p-7" style="transition-delay:.24s"><h3 class="text-lg font-bold">Pünktlich, hochwertig, kosteneffizient</h3><p class="mt-2 text-ink/75">Pünktlichkeit, hochwertige Baumaterialien und Kosteneffizienz sind unser Anspruch.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="bg-slate text-white">
+  <div class="max-w-6xl mx-auto px-5 py-16 flex flex-col md:flex-row md:items-center md:justify-between gap-8">
+    <div class="reveal">
+      <h2 class="text-3xl font-bold">Sie benötigen Hilfe bei Ihrer Außenanlage?</h2>
+      <p class="mt-2 text-white/80">Auf Wunsch vereinbaren wir einen Termin zur Besichtigung Ihres Bauvorhabens.</p>
+    </div>
+    <div class="reveal flex flex-wrap gap-4">
+      <a href="tel:+491705554666" class="bg-lime text-ink font-bold px-6 py-3.5 rounded-[4px] hover:bg-white transition-colors">Jetzt anrufen</a>
+      <a href="#kontakt" class="border-2 border-white text-white font-bold px-6 py-3 rounded-[4px] hover:bg-white hover:text-ink transition-colors">Angebot anfragen</a>
+    </div>
+  </div>
+</section>
+
+<section id="ueberuns" class="py-20 md:py-28 bg-white">
+  <div class="max-w-6xl mx-auto px-5 grid md:grid-cols-2 gap-12 items-center">
+    <div class="reveal from-left">
+      <h2 data-ink="h" class="text-3xl md:text-4xl font-bold">Wer wir sind und wofür wir stehen</h2>
+      <p data-ink="p" class="mt-5 text-ink/75">Unser Bauunternehmen kombiniert jahrelange Erfahrung, Wissen und Können mit modernen Techniken sowie nachhaltigen und ökologischen Konzepten.</p>
+      <p data-ink="p" class="mt-4 text-ink/75">Wir sind ein junges, mittelständisches Unternehmen mit dem Bewusstsein für die Werte des Bauhandwerks und seiner Zukunft. Ihre Außenanlage ist Ihre Visitenkarte vor dem Haus. Wir planen sie gemeinsam mit Ihnen.</p>
+      <p class="mt-5 text-sm text-ink/60">Inhaber: Sebastian Holz, Trassem bei Trier</p>
+    </div>
+    <div class="reveal from-right">
+      <figure class="photo" style="--tilt:2deg"><img src="img/terrassenplatten.jpg" alt="Verlegte Terrassenplatten von Pflasterbau Holz" width="1024" height="672" loading="lazy"><figcaption>Fläche für Fläche sauber verlegt</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="bewertungen" class="py-20 md:py-24">
+  <div class="max-w-6xl mx-auto px-5">
+    <h2 data-ink="h" class="reveal text-3xl md:text-4xl font-bold">Das sagen unsere Kunden</h2>
+    <p class="reveal mt-3 text-ink/70">Platzhalter im Entwurf: Hier kommen die echten Google-Bewertungen hin.</p>
+    <div class="reviews mt-12 grid md:grid-cols-3 gap-6">
+      <div class="reveal from-right"><blockquote class="review bg-white rounded-[4px] p-7 shadow-sm h-full"><p class="text-ink/80">„Die Einfahrt sieht aus wie neu. Termine wurden eingehalten und die Baustelle war jeden Abend aufgeräumt.“</p><footer class="mt-5 text-sm font-semibold">Max Mustermann <span class="badge-ex">Beispiel</span></footer></blockquote></div>
+      <div class="reveal from-right" style="transition-delay:.12s"><blockquote class="review bg-white rounded-[4px] p-7 shadow-sm h-full"><p class="text-ink/80">„Von der Beratung bis zur fertigen Terrasse alles aus einer Hand. Wir würden Pflasterbau Holz wieder beauftragen.“</p><footer class="mt-5 text-sm font-semibold">Erika Musterfrau <span class="badge-ex">Beispiel</span></footer></blockquote></div>
+      <div class="reveal from-right" style="transition-delay:.24s"><blockquote class="review bg-white rounded-[4px] p-7 shadow-sm h-full"><p class="text-ink/80">„Freundlich, zuverlässig und das Ergebnis passt genau zu dem, was wir besprochen hatten.“</p><footer class="mt-5 text-sm font-semibold">Beispielkunde <span class="badge-ex">Beispiel</span></footer></blockquote></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="py-20 md:py-24 bg-white">
+  <div class="max-w-3xl mx-auto px-5">
+    <h2 data-ink="h" class="reveal text-3xl md:text-4xl font-bold">Häufig gestellte Fragen</h2>
+    <div class="mt-10 space-y-5" id="faqList">
+      <div class="reveal bed"><div class="hole"><button class="slab-btn" type="button" aria-expanded="false" aria-controls="faq1"><span>Welcher Belag passt zu meiner Fläche?</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="#14171A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="hole-panel" id="faq1" role="region"><div><p class="hole-answer">Wir beraten Sie bei der großen Auswahl an Betonpflastersteinen und Natursteinpflaster und erklären Ihnen die Vor- und Nachteile bei einer Vielzahl an Terrassenplatten.</p></div></div></div></div>
+      <div class="reveal bed"><div class="hole"><button class="slab-btn" type="button" aria-expanded="false" aria-controls="faq2"><span>Helfen Sie auch beim Erdaushub und der Entsorgung?</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="#14171A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="hole-panel" id="faq2" role="region"><div><p class="hole-answer">Ja. Wir helfen beim Erdaushub und bei der Entsorgung und bereiten Ihr Grundstück mit Drainagen und Entwässerungsrinnen vor.</p></div></div></div></div>
+      <div class="reveal bed"><div class="hole"><button class="slab-btn" type="button" aria-expanded="false" aria-controls="faq3"><span>In welchem Gebiet sind Sie tätig?</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="#14171A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="hole-panel" id="faq3" role="region"><div><p class="hole-answer">Wir sind Ihr Handwerksbetrieb für Außenanlagen in der Region Trier und Luxemburg. Unser Sitz ist in Trassem.</p></div></div></div></div>
+      <div class="reveal bed"><div class="hole"><button class="slab-btn" type="button" aria-expanded="false" aria-controls="faq4"><span>Wie läuft ein Projekt ab?</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="#14171A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="hole-panel" id="faq4" role="region"><div><p class="hole-answer">Vor jedem Projekt steht die Kundenberatung und Bauprojekt-Besprechung. Auf Wunsch vereinbaren wir einen Termin zur Besichtigung Ihres Bauvorhabens.</p></div></div></div></div>
+      <div class="reveal bed"><div class="hole"><button class="slab-btn" type="button" aria-expanded="false" aria-controls="faq5"><span>Was gehört zu den Erd- und Baggerarbeiten?</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="#14171A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="hole-panel" id="faq5" role="region"><div><p class="hole-answer">Erdarbeiten, Verfüllarbeiten und Ausschachtungen.</p></div></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="kontakt" class="py-20 md:py-28">
+  <div class="max-w-6xl mx-auto px-5 grid md:grid-cols-2 gap-12">
+    <div class="reveal">
+      <h2 class="text-3xl md:text-4xl font-bold">Angebot anfragen</h2>
+      <p class="mt-4 text-ink/75">Schreiben Sie uns Ihr Vorhaben. Wir freuen uns, Sie kennenzulernen.</p>
+      <div class="mt-8 space-y-2 text-ink/85">
+        <p><strong>Telefon:</strong> <a href="tel:+491705554666" class="hover:underline">0170 / 555 4 666</a></p>
+        <p><strong>E-Mail:</strong> <a href="mailto:info@pflasterbau-holz.de" class="hover:underline">info@pflasterbau-holz.de</a></p>
+        <p><strong>Adresse:</strong> Kehrbachstraße 1, 54441 Trassem</p>
+      </div>
+    </div>
+    <form class="reveal bg-white rounded-[4px] p-7 shadow-sm space-y-4" onsubmit="event.preventDefault(); this.querySelector('.ok').classList.remove('hidden');">
+      <input required name="name" placeholder="Ihr Name" class="w-full border border-black/15 rounded-[4px] px-4 py-3 focus:outline-none focus:border-lime">
+      <input required type="email" name="email" placeholder="Ihre E-Mail-Adresse" class="w-full border border-black/15 rounded-[4px] px-4 py-3 focus:outline-none focus:border-lime">
+      <input type="tel" name="telefon" placeholder="Telefonnummer" class="w-full border border-black/15 rounded-[4px] px-4 py-3 focus:outline-none focus:border-lime">
+      <select name="interesse" class="w-full border border-black/15 rounded-[4px] px-4 py-3 bg-white focus:outline-none focus:border-lime">
+        <option>Worum geht es?</option><option>Pflasterarbeiten</option><option>Einfahrt oder Hoffläche</option><option>Terrasse oder Weg</option><option>Natursteinarbeiten</option><option>Stütz- oder Gartenmauer</option><option>Erd- und Baggerarbeiten</option><option>Poolumrandung oder Poolbau</option>
+      </select>
+      <textarea name="nachricht" rows="4" placeholder="Ihre Nachricht" class="w-full border border-black/15 rounded-[4px] px-4 py-3 focus:outline-none focus:border-lime"></textarea>
+      <button type="submit" class="w-full bg-lime text-ink font-bold py-3.5 rounded-[4px] hover:bg-ink hover:text-white transition-colors">Anfrage absenden</button>
+      <p class="ok hidden text-sm font-semibold">Danke, Ihre Anfrage ist angekommen. (Entwurf: Formular ist noch nicht angebunden.)</p>
+    </form>
+  </div>
+</section>
+
+<footer class="bg-ink text-white/80 text-sm">
+  <div class="max-w-6xl mx-auto px-5 py-10 flex flex-col md:flex-row md:justify-between gap-4">
+    <p>© 2026 Pflasterbau Holz, Kehrbachstraße 1, 54441 Trassem</p>
+    <p><a href="#" class="hover:text-lime">Impressum</a> · <a href="#" class="hover:text-lime">Datenschutz</a></p>
+  </div>
+</footer>
+
+<script>
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const revealEls = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.15 });
+    revealEls.forEach((el) => io.observe(el));
+  } else { revealEls.forEach((el) => el.classList.add('in')); }
+
+  const inkEls = [...document.querySelectorAll('[data-ink]')];
+  inkEls.forEach((el) => {
+    el.innerHTML = el.textContent.trim().split(/\s+/).map((w) => '<span class="w">' + w + '</span>').join(' ');
+    el._w = [...el.children];
+    if (reduceMotion) el._w.forEach((w) => w.classList.add('on'));
+  });
+  function updateInk() {
+    const vh = window.innerHeight;
+    inkEls.forEach((el) => {
+      const r = el.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > vh) return;
+      const p = Math.min(1, Math.max(0, (vh * 0.9 - r.top) / (vh * 0.5)));
+      const n = el._w.length;
+      el._w.forEach((w, k) => w.classList.toggle('on', p * (n + 1) > k + 0.5));
+    });
+  }
+  let inkTick = false;
+  window.addEventListener('scroll', () => { if (!inkTick) { inkTick = true; requestAnimationFrame(() => { updateInk(); inkTick = false; }); } }, { passive: true });
+  window.addEventListener('resize', updateInk);
+  updateInk();
+
+  if (window.matchMedia('(hover: hover)').matches && !reduceMotion) {
+    document.querySelectorAll('.review').forEach((card) => {
+      card.addEventListener('pointermove', (e) => {
+        const r = card.getBoundingClientRect();
+        card.style.setProperty('--rx', ((0.5 - (e.clientY - r.top) / r.height) * 8).toFixed(2) + 'deg');
+        card.style.setProperty('--ry', (((e.clientX - r.left) / r.width - 0.5) * 10).toFixed(2) + 'deg');
+      });
+      card.addEventListener('pointerleave', () => { card.style.removeProperty('--rx'); card.style.removeProperty('--ry'); });
+    });
+  }
+
+  const beds = [...document.querySelectorAll('.bed')];
+  function setOpen(l, on) {
+    l.classList.toggle('open', on);
+    const hole = l.querySelector('.hole');
+    hole.classList.toggle('open', on);
+    hole.querySelector('.slab-btn').setAttribute('aria-expanded', on ? 'true' : 'false');
+    if (!on) l.classList.remove('pinned');
+  }
+  beds.forEach((l) => {
+    l.querySelector('.slab-btn').addEventListener('click', () => {
+      const wasPinned = l.classList.contains('pinned');
+      beds.forEach((x) => { if (x !== l) setOpen(x, false); });
+      if (wasPinned) setOpen(l, false); else { l.classList.add('pinned'); setOpen(l, true); }
+    });
+    if (window.matchMedia('(hover: hover)').matches) {
+      l.addEventListener('mouseenter', () => { clearTimeout(l._t); l._t = setTimeout(() => { beds.forEach((x) => { if (x !== l) setOpen(x, false); }); setOpen(l, true); }, 110); });
+      l.addEventListener('mouseleave', () => { clearTimeout(l._t); if (!l.classList.contains('pinned')) setOpen(l, false); });
+    }
+  });
+
+  // Hero: 243 Einzelbilder aus drei Videos (Wiese, Aushub, Pool-Schale, fertiger Pool) werden beim Scrollen gezeichnet
+  (function () {
+    const N = 243;
+    const wrap = document.getElementById('seqWrap');
+    const canvas = document.getElementById('seqCanvas');
+    const ctx = canvas.getContext('2d', { alpha: false });
+    const bar = document.getElementById('seqBar');
+    const steps = [...document.querySelectorAll('#steps .step')];
+    const dir = window.matchMedia('(max-width: 767px)').matches ? 'sequenz/m/' : 'sequenz/d/';
+    const frames = new Array(N);
+    const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+    let W = 0, H = 0, last = -1, target = 0, cur = 0, raf = null;
+
+    function load(i) {
+      if (frames[i]) return frames[i];
+      const im = new Image(); im.decoding = 'async';
+      im.src = dir + String(i + 1).padStart(3, '0') + '.jpg';
+      frames[i] = im; return im;
+    }
+    function resize() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2), r = canvas.getBoundingClientRect();
+      W = Math.round(r.width * dpr); H = Math.round(r.height * dpr);
+      canvas.width = W; canvas.height = H; last = -1; draw(cur);
+    }
+    function nearest(i) {
+      for (let d = 0; d < N; d++) {
+        const a = frames[i - d], b = frames[i + d];
+        if (a && a.complete && a.naturalWidth) return a;
+        if (b && b.complete && b.naturalWidth) return b;
+      }
+      return null;
+    }
+    function draw(p) {
+      const f = clamp(Math.round(clamp((p - 0.03) / 0.92, 0, 1) * (N - 1)), 0, N - 1);
+      for (let k = 0; k < 14; k++) load(clamp(f + k, 0, N - 1));
+      const im = nearest(f); if (!im) return;
+      if (f === last && im.src === canvas._src) return;
+      last = f; canvas._src = im.src;
+      const iw = im.naturalWidth, ih = im.naturalHeight;
+      const s = Math.max(W / iw, H / ih), focus = W / H < 1 ? 0.62 : 1;
+      ctx.drawImage(im, (W - iw * s) * focus, (H - ih * s) * 0.5, iw * s, ih * s);
+    }
+    function progress() {
+      const r = wrap.getBoundingClientRect(), total = wrap.offsetHeight - window.innerHeight;
+      return reduceMotion ? 1 : clamp(-r.top / total, 0, 1);
+    }
+    function ui(p) {
+      if (bar) bar.style.width = (p * 100).toFixed(1) + '%';
+      const idx = p < 0.3 ? 0 : p < 0.6 ? 1 : p < 0.93 ? 2 : 3;
+      steps.forEach((el, i) => { el.classList.toggle('on', i === idx); el.classList.toggle('done', i < idx); });
+    }
+    function loop() {
+      target = progress(); cur += (target - cur) * 0.16;
+      if (Math.abs(target - cur) < 0.0006) cur = target;
+      draw(cur); ui(cur);
+      raf = cur !== target ? requestAnimationFrame(loop) : null;
+    }
+    function kick() { if (!raf) raf = requestAnimationFrame(loop); }
+    window.addEventListener('scroll', kick, { passive: true });
+    window.addEventListener('resize', () => { resize(); kick(); });
+    const first = load(0); first.onload = () => { resize(); };
+    // Rest im Hintergrund nachladen
+    let k = 0; (function more() { for (let j = 0; j < 6 && k < N; j++, k++) load(k); if (k < N) setTimeout(more, 60); })();
+    cur = target = progress(); resize(); ui(cur);
+    window.__seq = { set: (v) => { cur = target = v; last = -1; draw(v); ui(v); } };
+  })();
+</script>
+</body>
+</html>
